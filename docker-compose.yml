@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: multitenancy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - microservicios-network
+
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: 1234
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - microservicios-network
+
+  servicio-usuarios:
+    build:
+      context: .
+      dockerfile: ServicioUsuarios/Dockerfile
+    container_name: servicio-usuarios
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5001:8080"
+    networks:
+      - microservicios-network
+
+  servicio-pedidos:
+    build:
+      context: .
+      dockerfile: ServicioPedidos/Dockerfile
+    container_name: servicio-pedidos
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5002:8080"
+    networks:
+      - microservicios-network
+
+  servicio-pagos:
+    build:
+      context: .
+      dockerfile: ServicioPagos/Dockerfile
+    container_name: servicio-pagos
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5003:8080"
+    networks:
+      - microservicios-network
+
+volumes:
+  postgres_data:
+  mongodb_data:
+
+networks:
+  microservicios-network:
+    driver: bridge

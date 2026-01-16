@@ -1,0 +1,40 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+
+## Visual Studio
+.vs/
+.vscode/
+*.userprefs
+
+## Docker
+.dockerignore
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+*.build.json
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+
+## Rider
+.idea/
+
+## User-specific files
+*.rsuser
+*.userosscache
+*.sln.docstates
